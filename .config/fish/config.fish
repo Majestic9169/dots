@@ -19,7 +19,7 @@ if status is-interactive
     alias pip="pip --require-virtualenv"
     alias todo="nvim ~/.personal/TODO.md"
     alias osync="rclone bisync ~/.personal/ remote:Obsidian --remove-empty-dirs -v"
-    alias vault="cd ~/.personal/"
+    alias vault="cd ~/git-repos/notes/content/"
 
     # ===================================================
     #
@@ -50,7 +50,7 @@ if status is-interactive
     end
 
     function note -d "new obsidian note"
-        nvim ~/.personal/$argv[1].md
+        nvim "~/.personal/$argv[1].md"
     end
 
     function fcd -d "fzf cd"
@@ -58,11 +58,11 @@ if status is-interactive
     end
 
     function fshare -d "gen link to share file"
-        curl -F"file=@$(find $HOME -type f | fzf)" 0x0.st | wl-copy
+       curl -F"file=@$(find $HOME -type f | fzf --preview 'bat -f {}')" 0x0.st | wl-copy
     end
 
     function fopen -d "fzf xdg-open"
-        xdg-open "$(find ~/ -type f  | fzf +i --scheme=path)"
+        xdg-open "$(find ~/Downloads/ -type f  | fzf +i --scheme=path --preview 'bat -f {}')"
     end
 
     function getpath -d "copy path" 
@@ -101,7 +101,7 @@ if status is-interactive
 end
 
 # pnpm
-set -gx PNPM_HOME "/home/subzcuber/.local/share/pnpm"
+set -gx PNPM_HOME "$HOME/.local/share/pnpm"
 if not string match -q -- $PNPM_HOME $PATH
   set -gx PATH "$PNPM_HOME" $PATH
 end

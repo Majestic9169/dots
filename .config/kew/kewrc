@@ -4,8 +4,10 @@
 
 [miscellaneous]
 
-path=/home/subzcuber/Music
-version=3.4.0
+// kew automatically takes absolute path
+// however you can just run `kew path "your-music-library"` to change this
+path=/home/subzcuber/Music/
+version=3.4.1
 allowNotifications=0
 hideLogo=0
 hideHelp=0

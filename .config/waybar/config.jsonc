@@ -211,6 +211,6 @@
     "custom/wallpaper": {
         "format": " 󰸉 ",
         "rotate": 0,
-        "on-click": "waypaper"
+        "on-click": "/home/subzcuber/.config/my-scripts/wallpaper-launcher.sh"
     }
 }

@@ -1,7 +1,7 @@
 vim.api.nvim_create_user_command(
     'ObsidianVault',
     function ()
-        require('telescope.builtin').find_files({cwd="~/.personal/"})
+        require('telescope.builtin').find_files({cwd="~/git-repos/notes/content/"})
     end,
     {}
 )

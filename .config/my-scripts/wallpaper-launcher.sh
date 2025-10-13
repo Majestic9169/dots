@@ -35,7 +35,7 @@ monitor_res=$(( $monitor_res * $physical_monitor_size / $dotsperinch ))
 rofi_override="element-icon{size:${monitor_res}px;border-radius:0px;}"
 
 # Convert images in directory and save to cache dir
-for imagen in "$wall_dir"/*.{jpg,jpeg,png,webp}; do
+for imagen in "$wall_dir"/*.{gif,jpg,jpeg,png,webp}; do
 	if [ -f "$imagen" ]; then
 		nombre_archivo=$(basename "$imagen")
 			if [ ! -f "${cacheDir}/${nombre_archivo}" ] ; then
