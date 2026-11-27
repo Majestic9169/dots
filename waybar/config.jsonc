@@ -1,5 +1,4 @@
 {
-    // sourced from header module //
     "reload_style_on_change": true,
     "layer": "top",
     "position": "top",
@@ -8,15 +7,12 @@
     "exclusive": true,
     "passthrough": false,
     "gtk-layer-shell": true,
-    "include": "../../.cache/wal/colors-waybar.css",
-    // positions generated based on config.ctl //
     "modules-left": [
         "custom/wofi",
         "hyprland/workspaces"
     ],
     "modules-center": [
         "clock"
-        // "custom/weather"
     ],
     "modules-right": [
 	    "custom/pipewire",
@@ -30,18 +26,14 @@
         "tray",
         "battery"
     ],
-    // sourced from modules based on config.ctl //
     "custom/wofi": {
         "format": "󰣇",
         "tooltip": false,
         "on-click-right": "lxappearance",
-        // "on-click": "pkill -9 wofi || wofi --show drun",
         "on-click": "pkill -9 rofi || rofi -show drun",
         "on-click-middle": "pkill -9 rofi"
     },
     "temperature": {
-    // "thermal-zone": 2,
-    // "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
     "critical-threshold": 80,
     "format-critical": "{temperatureC}°C ",
     "format": "{temperatureC}°C "

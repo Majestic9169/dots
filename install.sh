@@ -26,7 +26,7 @@ while IFS=$'\t' read -r name src dest comment; do
 
   # remove flag
   if [[ "$1" == "--remove" ]]; then
-    rm  "$dest"
+    rm -r "$dest"
     echo "[+++]: deleted $name's old config"
     continue;
   fi
