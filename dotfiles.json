@@ -1,0 +1,38 @@
+{
+  "dotfiles": [
+    {
+      "name": "alacritty",
+      "comment": "terminal"
+    },
+    {
+      "name": "fastfetch",
+      "comment": "fetch"
+    },
+    {
+      "name": "fish",
+      "comment": "shell"
+    },
+    {
+      "name": "hyprland",
+      "path": "hypr",
+      "comment": "compositor"
+    },
+    {
+      "name": "neovim",
+      "path": "nvim",
+      "comment": "editor"
+    },
+    {
+      "name": "vim",
+      "path": ".vim",
+      "link": "~/.vim",
+      "comment": "vim snippets"
+    },
+    { 
+      "name": "vim",
+      "path": ".vimrc",
+      "link": "~/.vimrc",
+      "comment": "vim config"
+    }
+  ]
+}

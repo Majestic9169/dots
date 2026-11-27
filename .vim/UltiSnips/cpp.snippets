@@ -1,0 +1,477 @@
+snippet snips "all snippets"
+/*
+snips
+beg
+{
+binpow
+ncr
+inv 
+prec
+combi
+fenwick
+segment
+matrix
+deb
+*/
+endsnippet
+
+snippet beg "template"
+#include <bits/stdc++.h>
+#pragma GCC target("popcnt")
+using namespace std;
+
+#define endl "\n"
+using ll = long long;
+using ull = unsigned long long;
+using pll = pair<ll, ll>;
+
+template<typename T>
+istream& operator>>(istream& is, vector<T>& v) {
+  for (auto& e: v) is >> e; 
+  return is;
+}
+
+template<typename T>
+ostream& operator<<(ostream& os, vector<T>& v) {
+  for (auto& e: v) os << e << " ";
+  os << endl;
+  return os;
+}
+
+constexpr ll INF{LLONG_MAX};
+constexpr ll MOD{1000000007};
+constexpr ll MOD2{998244353};
+
+void solve() {
+	$0
+}
+
+int main() {
+  ios::sync_with_stdio(false);
+  cin.tie(nullptr);
+
+  ll t{1};
+  ${1:cin >> t;}
+  while (t--) {
+		solve();
+  }
+
+  return 0;
+}
+endsnippet
+
+snippet { "block"
+{
+	$0
+}
+endsnippet
+
+snippet binpow "binary exponentiation"
+constexpr ll exp(ll a, ll b, ll mod) {	
+	ll res{1};
+	a%=MOD;
+	while(b) {
+		if(b&1) res=res*a%mod;
+		a=a*a%mod;
+		b>>=1;
+	}
+	return res%mod;
+}
+endsnippet
+
+snippet ncr "n choose r"
+ll ncr(ll n, ll r, ll mod) {
+	if (r > n || r < 0) return 0;
+	else return (fac[n] * invf[fac[r]] % mod) * invf[fac[n-r]] % mod;
+}
+endsnippet
+
+snippet inv "any modular inverse"
+constexpr ll inv(ll a, ll mod) {
+	if (a == 1) return 1;
+	return mod - (ll) (mod/a) * inv(mod%a) % mod;
+}
+endsnippet
+
+snippet prec "precompute factorials and inverse factorials"
+vector<ll> fac(${1:100000} + 1);
+vector<ll> invf($1 + 1);
+void precompute(ll mod) {
+	fac[0] = fac[1] = 1;
+	for (ll i = 2; i <= $1; i++) fac[i] = i * fac[i-1] % mod;
+	invf[0] = invf[1] = 1;
+	// NOTE: you need inv(a, mod) function
+	for (ll i = 2; i <= $1; i++) invf[i] = inv(fac[i], mod);
+}
+endsnippet
+
+snippet combi "everything needed for combinatrics"
+vector<ll> fac(${1:100000} + 1);
+vector<ll> invf($1 + 1);
+
+constexpr ll exp(ll a, ll b, ll mod) {	
+	ll res{1};
+	a%=MOD;
+	while(b) {
+		if(b&1) res=res*a%mod;
+		a=a*a%mod;
+		b>>=1;
+	}
+	return res%mod;
+}
+
+// NOTE: if mod is not prime
+// constexpr ll inv(ll a, ll mod) {
+//  	if (a == 1) return 1;
+//  	return mod - (ll) (mod/a) * inv(mod%a) % mod;
+// }
+
+// NOTE: only if mod is prime
+constexpr ll inv(ll a, ll mod) {
+	return exp(a, mod-2, mod);
+}
+
+void precompute(ll mod) {
+	fac[0] = fac[1] = 1;
+	for (ll i = 2; i <= $1; i++) fac[i] = i * fac[i-1] % mod;
+	invf[0] = invf[1] = 1;
+	// NOTE: you need inv(a, mod) function
+	for (ll i = 2; i <= $1; i++) invf[i] = inv(fac[i], mod);
+}
+
+ll ncr(ll n, ll r, ll mod) {
+	if (r > n || r < 0) return 0;
+	else return (fac[n] * invf[fac[r]] % mod) * invf[fac[n-r]] % mod;
+}
+endsnippet
+
+snippet fenwick "fenwick tree"
+class Fenwick {
+private:
+	int m_n;
+	vector<ll> m_tree;
+
+public:
+	Fenwick(ll n) : m_n{n}, m_tree{n+1, 0} {}
+
+	void add(ll pos, ll val) {
+		for (; pos < m_n; pos |= (pos + 1)) {
+			m_tree[pos] += val;
+		}
+	}
+
+	ll sum(ll r) {
+		ll ans{0};
+		for (; r >= 0; r = (r & (r + 1)) - 1) {	
+			ans += m_tree[r];
+		}
+		return ans;
+	}
+};
+		
+endsnippet
+
+snippet segment "segment tree"
+class SegmentTree {
+private:
+	// ============= CHANGE ======================
+
+	struct Node {
+		// TODO
+
+		template<typename T>
+		void apply(ll l, ll r, T val) { // update value and save push
+			// TODO
+		}
+	};
+
+	Node merge(const Node& left, const Node& right) { 
+		// TODO
+	}
+
+	void push(ll v, ll l, ll r) {
+		if (tree[v].??? != ...) { // not marked lazy
+			ll mid = (l + r) >> 1;
+			ll vl = v + 1;
+			ll vr = v + ((mid - l) << 1);
+			tree[vl].apply(l, mid, tree[v].???);
+			tree[vr].apply(mid, r, tree[v].???);
+			tree[v].??? = ...;
+		}
+	}
+
+	// ============= DEFAULT ========================
+
+	ll n;
+	vector<Node> tree;
+
+	template<typename T>
+	void build(ll v, ll l, ll r, const vector<T>& arr) {
+		if (l + 1 == r) {
+			tree[v].apply(l, r, arr[l]);
+			return;
+		}
+		ll mid = (l + r) >> 1;
+		ll vl = v + 1;
+		ll vr = v + ((mid - l) << 1);
+		build(vl, l, mid, arr);
+		build(vr, mid, r, arr);
+		tree[v] = merge(tree[vl], tree[vr]);
+	}
+
+	void build(ll v, ll l, ll r) {
+		if (l + 1 == r) {
+			return;
+		}
+		ll mid = (l + r) >> 1;
+		ll vl = v + 1;
+		ll vr = v + ((mid - l) << 1);
+		build(vl, l, mid);
+		build(vr, mid, r);
+		tree[v] = merge(tree[vl], tree[vr]);
+	}
+
+	Node find(ll v, ll l, ll r, ll lq, ll rq) {
+		if (lq <= l && r <= rq) {
+			return tree[v];
+		}
+		push(v, l, r);
+		ll mid = (l + r) >> 1;
+		ll vl = v + 1;
+		ll vr = v + ((mid - l) << 1);
+		if (rq <= mid) {
+			return find(vl, l, mid, lq, rq);
+		} else if (lq >= mid) {
+			return find(vr, mid, r, lq, rq);
+		} else {
+			return merge(find(vl, l, mid, lq, rq), find(vr, mid, r, lq, rq));
+		}
+	}
+
+	template<typename T>
+	void update(ll v, ll l, ll r, ll lq, ll rq, const T& newval) { // lazy update
+		if (lq <= l && r <= rq) {
+			tree[v].apply(l, r, newval);
+			return;
+		}
+		push(v, l, r);
+		ll mid = (l + r) >> 1;
+		ll vl = v + 1;
+		ll vr = v + ((mid - l) << 1);
+		if (lq < mid) {
+			update(vl, l, mid, lq, rq, newval);
+		}
+		if (rq > mid) {
+			update(vr, mid, r, lq, rq, newval);
+		}
+		tree[v] = merge(tree[vl], tree[vr]);
+	}
+
+	ll find_first(ll v, ll l, ll r, ll lq, ll rq, const function<bool(const Node&)>& predicate) {
+		if (!predicate(tree[v])) { return -1; }
+		if (l + 1 == r) { return l; }
+
+		push(v, l, r);
+
+		ll mid = (l + r) >> 1;
+		ll vl = v + 1;
+		ll vr = v + ((mid - l) << 1);
+		if (lq < mid) {
+			ll lans = find_first(vl, l, mid, lq, rq, predicate);
+			if (lans != -1) return lans;
+		}
+		if (rq > mid) {
+			ll rans = find_first(vr, mid, r, lq, rq, predicate);
+			if (rans != -1) return rans;
+		}
+
+		return -1;
+	}
+
+public:
+	// ===================== INTERFACE =======================
+
+	// build from size with default values
+	SegmentTree(size_t m_n) : n(m_n), tree(2 * n - 1) { build(0, 0, n); }
+
+  // build from vector
+  template <typename T>
+  SegmentTree(const vector<T> &arr) : n(arr.size()), tree(2 * n - 1) {
+    build(0, 0, n, arr);
+  }
+
+  // find value on [ql, qr)
+  Node find(ll ql, ll qr) { return find(0, 0, n, ql, qr); }
+
+  // find value of position qi
+  Node find(ll qi) { return find(0, 0, n, qi, qi + 1); }
+
+  // update [ql, qr) with newval
+  template <typename T> void update(ll ql, ll qr, const T &newval) {
+    update(0, 0, n, ql, qr, newval);
+  }
+
+  // update position qi with newval
+  template <typename T> void update(ll qi, const T &newval) {
+    update(0, 0, n, qi, qi + 1, newval);
+  }
+
+  // find first index on [ql, qr) that
+  // satisfies predicate or -1 if none
+  ll find_first(ll ql, ll qr, const function<bool(const Node &)> &predicate) {
+    return find_first(0, 0, n, ql, qr, predicate);
+  }
+
+  // find first index >= ql that
+  // satisfies predicate or -1 if none
+  ll find_first(ll ql, const function<bool(const Node &)> &predicate) {
+    return find_first(0, 0, n, ql, n, predicate);
+	}
+
+	// find first index that satisfies predicate or -1 if none
+	ll find_first(const function<bool(const Node&)>& predicate) { 
+			return find_first(0, 0, n, 0, n, predicate);
+	}
+
+	void print_tree() const noexcept {
+		for (const Node& e: tree) { cout << e.??? << " "; }
+		cout << endl;
+	}
+};
+endsnippet
+
+snippet matrix "matrix"
+struct Matrix {
+  size_t r;
+  size_t c;
+  vector<vector<int>> data;
+
+  Matrix() = default;
+  Matrix(size_t n, size_t m) : r{n}, c{m}, data(n, vector<int>(m, 0)) {}
+  Matrix(vector<vector<int>> a) : r{a.size()}, c{a[0].size()}, data(a) {}
+
+  static Matrix Identity(size_t n) {
+    Matrix m(n, n);
+    for (size_t i = 0; i < n; i++) {
+      m.data[i][i] = 1;
+    }
+    return m;
+  }
+
+  Matrix multiply(const Matrix& b) const {
+    Matrix res(r, b.c);
+    for (size_t i = 0; i < r; i++) {
+      for (size_t j = 0; j < b.c; j++) {
+        for (size_t k = 0; k < c; k++) {
+          res.data[i][j]  = (res.data[i][j] + data[i][k]*b.data[k][j]) % MOD;
+        }
+      }
+    }
+    return res;
+  }
+
+  Matrix operator*(const Matrix& b) {
+    return multiply(b);
+  }
+
+  Matrix power(size_t exp) const {
+    if (exp == 0) return Identity(r);
+    if (exp == 1) return *this;
+
+    Matrix result(power(exp>>1));
+    result = result * result;
+    if (exp & 1) {
+      result = result.multiply(*this);
+    }
+    return result;
+  }
+
+  void print() const noexcept {
+    for (auto x: data) {
+      for (auto y: x) {
+        printf("%3d ", y);
+      }
+      printf("\n");
+    }
+  }
+};
+endsnippet
+
+
+snippet deb "debug output"
+#ifdef ONPC
+    void debug_print(string s) {
+        cerr << "\"" << s << "\"";
+    }
+
+    void debug_print(const char* s) {
+        debug_print((string)s);
+    }
+
+    void debug_print(bool val) {
+        cerr << (val ? "true" : "false");
+    }
+
+    void debug_print(int val) {
+        cerr << val;
+    }
+
+    void debug_print(ll val) {
+        cerr << val;
+    }
+
+    template<typename F, typename S>
+    void debug_print(pair<F, S> val) {
+        cerr << "(";
+        debug_print(val.first);
+        cerr << ", ";
+        debug_print(val.second);
+        cerr << ")";
+    }
+
+    void debug_print(vector<bool> val) {
+        cerr << "{";
+        bool first = true;
+        for (bool x : val) {
+            if (!first) {
+                cerr << ", ";
+            } else {
+                first = false;
+            }
+            debug_print(x);
+        }
+        cerr << "}";
+    }
+
+    template<typename T>
+    void debug_print(T val) {
+        cerr << "{";
+        bool first = true;
+        for (const auto &x : val) {
+            if (!first) {
+                cerr << ", ";
+            } else {
+                first = false;
+            }
+            debug_print(x);
+        }
+        cerr << "}";
+    }
+
+    void debug_print_collection() {
+        cerr << endl;
+    }
+
+    template<typename First, typename... Args>
+    void debug_print_collection(First val, Args... args) {
+        cerr << " ";
+        debug_print(val);
+        debug_print_collection(args...);
+    }
+
+#define debug(...) cerr << "@@@ " << #__VA_ARGS__ << " ="; debug_print_collection(__VA_ARGS__);
+
+#else
+    #define debug(...)
+#endif
+endsnippet
