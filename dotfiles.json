@@ -33,6 +33,15 @@
       "path": ".vimrc",
       "link": "~/.vimrc",
       "comment": "vim config"
+    },
+    {
+      "name": "waybar",
+      "comment": "status bar"
+    },
+    {
+      "name": "python-pywal",
+      "path": "wal",
+      "comment": "colorscheme generator"
     }
   ]
 }

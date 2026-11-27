@@ -39,12 +39,12 @@ while IFS=$'\t' read -r name src dest comment; do
 
   # copy or soft link
   if [[ "$1" == "--copy" ]]; then
-    if ! link_package "cp -r" "$src" "$dest"; then
+    if ! link_package "cp -rT" "$src" "$dest"; then
       echo "ERROR: failed to copy $name" >&2
       continue;
     fi
   else
-    if ! link_package "ln -srf" "$src" "$dest"; then
+    if ! link_package "ln -srfn" "$src" "$dest"; then
       echo "ERROR: failed to link $name" >&2
       continue;
     fi
