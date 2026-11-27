@@ -1,8 +1,2 @@
-.config/Slack
-.config/eiskaltdc++/
-.config/VSCodium
-**/*cache*
-**/*history*
-**/*LOG*
-**/*log*
-**/*.m3u
+.vim/.netrwhist
+fish/fish_variables

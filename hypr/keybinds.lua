@@ -51,7 +51,7 @@ hl.bind("F5", hl.dsp.exec_cmd('asusctl profile next && notify-send "$(asusctl pr
 hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("loginctl poweroff"))
 
 -- === WALLPAPER ===
-hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("~/.config/my-scripts/swww-randomwall.sh"))
+hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("swww-randomwall.sh"))
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(wallpaper_launcher), { release = true })
 
 -- === MEDIA ===
@@ -87,7 +87,7 @@ hl.bind("ALT + P", hl.dsp.exec_cmd("grimblast --notify copy active"), { locked =
 hl.bind("ALT + SHIFT + P", hl.dsp.exec_cmd("grimblast --notify save active"), { locked = true })
 hl.bind("code:107", hl.dsp.exec_cmd("grimblast --notify copy screen"), { locked = true })
 hl.bind("SHIFT + code:107", hl.dsp.exec_cmd("grimblast --notify save screen"), { locked = true })
-hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("~/.config/my-scripts/wf-record.sh"))
+hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("wf-record.sh"))
 hl.bind(
 	mainMod .. " + U",
 	hl.dsp.exec_cmd(

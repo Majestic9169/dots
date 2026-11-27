@@ -11,11 +11,8 @@ if status is-interactive
     
     alias ll="eza --header --group-directories-first --long --git --icons auto"
     alias la="eza --header --group-directories-first --long --git --icons auto --all"
-    alias cfg="cd ~/.config/"
-    alias scr="cd ~/.config/my-scripts/"
-    alias lis="cd ~/.config/my-lists/"
-    alias home="cd ~/"
-    alias sl="sl -e"
+    alias cfg="cd ~/.dotfiles"
+    alias scr="cd ~/.dotfiles/bin"
     alias mv="mv -iv"
     alias pip="pip --require-virtualenv"
     alias todo="nvim ~/.personal/TODO.md"
@@ -23,7 +20,6 @@ if status is-interactive
     alias vault="cd ~/git-repos/notes/content/"
     alias check="python ~/.config/my-scripts/contest_reminder.py"
     alias clean="rm ./*.out"
-    alias erp="cd ~/git-repos/iitkgp-erp-login-go/example/ && go run main.go"
 
     # ===================================================
     #
@@ -62,10 +58,6 @@ if status is-interactive
             && yay -Syyu --confirm
     end
 
-    function config -d "dotfile management"
-        /usr/bin/git --git-dir="$HOME/.dotfiles/" --work-tree="$HOME" $argv
-    end
-
     function note -d "new obsidian note"
         nvim "~/.personal/$argv[1].md"
     end
@@ -84,10 +76,6 @@ if status is-interactive
 
     function getpath -d "copy path" 
         find ~/ -type f  | fzf | sed 's/^.{2}//;s/ /\\\ /g' | tr -d '\n' | wl-copy
-    end
-
-    function reload -d "reload shell"
-        source ~/.config/fish/**/*.fish
     end
 
     function build -d "compile given file"
@@ -116,11 +104,6 @@ if status is-interactive
 
     end
 
-    function btrh -d "btrfs help"
-        set search $argv[1]
-        btrfs --help | grep -i "$search" -A 1 -B 1 -n
-    end
-
     starship init fish | source
 end
 
@@ -146,6 +129,5 @@ set --export PATH $BUN_INSTALL/bin $PATH
 # pywal
 cat ~/.cache/wal/sequences
 
-# opencode
-fish_add_path /home/subzcuber/.opencode/bin
-export PATH="$HOME/.local/bin:$PATH"
+# dotfile path
+fish_add_path /home/subzcuber/.dotfiles/bin
