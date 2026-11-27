@@ -9,7 +9,8 @@ if status is-interactive
     #
     # ==================================================
     
-    alias ll="eza --header --group-directories-first --long --git --icons"
+    alias ll="eza --header --group-directories-first --long --git --icons auto"
+    alias la="eza --header --group-directories-first --long --git --icons auto --all"
     alias cfg="cd ~/.config/"
     alias scr="cd ~/.config/my-scripts/"
     alias lis="cd ~/.config/my-lists/"
@@ -20,6 +21,9 @@ if status is-interactive
     alias todo="nvim ~/.personal/TODO.md"
     alias osync="rclone bisync ~/.personal/ remote:Obsidian --remove-empty-dirs -v"
     alias vault="cd ~/git-repos/notes/content/"
+    alias check="python ~/.config/my-scripts/contest_reminder.py"
+    alias clean="rm ./*.out"
+    alias erp="cd ~/git-repos/iitkgp-erp-login-go/example/ && go run main.go"
 
     # ===================================================
     #
@@ -28,6 +32,19 @@ if status is-interactive
     # ===================================================
 
     function fish_greeting
+    end
+
+    function flamegraph -d "alias for perf profiling script"
+        perf script | stackcollapse-perf.pl | flamegraph.pl > graph.svg
+        open graph.svg
+    end
+
+    function clip -d "copy to clipboard"
+        cat $argv[1] | wl-copy
+    end
+
+    function stego -d "launch stego toolkit"
+        sudo docker run -it  -v $(pwd):/data dominicbreuker/stego-toolkit /bin/bash
     end
 
     function pokefetch -d "pokemon image in fastfetch"
@@ -74,22 +91,29 @@ if status is-interactive
     end
 
     function build -d "compile given file"
-        set input_file $argv[1]
-        set output_file $argv[2]
+        set -l input_file $argv[1]
 
-        if test -z "$input_file" -o -z "$output_file"
-            echo "Usage: compile_file <input_file> <output_file>"
+        if test -z "$input_file" 
+            echo "Usage: compile_file <input_file> [output_file]"
             return 1
         end
 
-        # Replace the following line with your actual compilation command
-        gcc -Wall -ggdb $input_file -o $output_file
+        if test -n "$argv[2]"
+            set output_file $argv[2]
+        else
+            set -l base_name (string replace -r '\.[^.]+$' '' $input_file)
+            set output_file "$base_name.out"
+        end
 
+        g++ -std=gnu++20 -Wall -Wextra -Wshadow -Wconversion -Wfloat-equal -Wduplicated-cond -Wlogical-op -ggdb $input_file -o $output_file
         if test $status -eq 0
             echo "Compilation successful: $output_file"
+            chmod +x $output_file
+            ./$output_file
         else
             echo "Compilation failed"
         end
+
     end
 
     function btrh -d "btrfs help"
@@ -122,18 +146,6 @@ set --export PATH $BUN_INSTALL/bin $PATH
 # pywal
 cat ~/.cache/wal/sequences
 
-# login stuff, source /etc/profile and start user services
-if status is-login
-    if not set -q __sourced_profile
-        set -x __sourced_profile 1
-        exec bash -c "\
-            test -e /etc/profile && source /etc/profile
-            test -e $HOME/.bash_profile && source $HOME/.bash_profile
-            exec fish --login
-        "
-    end
-
-    runsvdir -P ~/.config/service/ &
-
-    set -e __sourced_profile
-end
+# opencode
+fish_add_path /home/subzcuber/.opencode/bin
+export PATH="$HOME/.local/bin:$PATH"

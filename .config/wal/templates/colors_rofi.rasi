@@ -1,0 +1,8 @@
+* {{
+    background:     {color1};
+    background-alt: {color3};
+    foreground:     {cursor};
+    selected:       {color0};
+    active:         {color9};
+    urgent:         {color15};
+}}

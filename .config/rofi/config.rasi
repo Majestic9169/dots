@@ -18,7 +18,7 @@ configuration {
 	icon-theme: "Papirus";
 /*	cache-dir: ;*/
 	steal-focus: false;
-/*	dpi: -1;*/
+	dpi: 0;
 
 	/*---------- Matching setting ----------*/
 	matching: "normal";
@@ -92,7 +92,7 @@ configuration {
 
 	/*---------- File browser settings ----------*/
     filebrowser {
-/*	  directory: "/home";*/
+  	  directory: "/home/subzcuber/";
       directories-first: true;
       sorting-method:    "name";
     }

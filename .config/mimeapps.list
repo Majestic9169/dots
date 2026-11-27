@@ -1,0 +1,20 @@
+[Default Applications]
+application/pdf=sioyek.desktop
+x-scheme-handler/etcher=balenaEtcher.desktop
+application/zip=thunar.desktop
+application/xfdf=install4j_wgbu4b-xodopdfstudio.desktop
+application/pdf;application/x-gzpdf;application/x-bzpdf;application/x-xzpdf;application/x-ext-pdf=install4j_wgbu4b-xodopdfstudio.desktop
+application/x-bzpdf=install4j_wgbu4b-xodopdfstudio.desktop
+application/fdf=install4j_wgbu4b-xodopdfstudio.desktop
+application/x-gzpdf=install4j_wgbu4b-xodopdfstudio.desktop
+x-scheme-handler/xodopdfstudio.weblauncher=install4j_wgbu4b-xodopdfstudio.desktop
+text/html=librewolf.desktop
+x-scheme-handler/http=librewolf.desktop
+x-scheme-handler/https=librewolf.desktop
+x-scheme-handler/about=librewolf.desktop
+x-scheme-handler/unknown=librewolf.desktop
+
+[Added Associations]
+text/plain=nvim.desktop;
+application/zip=thunar.desktop;
+text/csv=nvim.desktop;

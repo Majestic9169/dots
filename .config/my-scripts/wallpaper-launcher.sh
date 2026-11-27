@@ -17,7 +17,7 @@
 #	Info    - This script runs the rofi launcher, to select the wallpapers included in the theme you are in.
 
 # Set some variables
-theme="animegirls"
+theme="dark"
 wall_dir="${HOME}/Wallpapers/$theme/"
 cacheDir="${HOME}/.cache/rofi_walls/${theme}"
 rofi_command="rofi -x11 -dmenu -theme ${HOME}/.config/rofi/wallSelect.rasi -theme-str ${rofi_override}"
