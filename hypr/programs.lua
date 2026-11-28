@@ -1,9 +1,8 @@
 -- default apps
-TERMINAL	= "alacritty"
-BROWSER 	= "waterfox"
+TERMINAL	    = "alacritty"
+BROWSER 	    = "waterfox"
 BROWSER_PRIV	= BROWSER .. " --private-window"
-CLIPBOARD	= TERMINAL .. " --class clipse -e clipse"
-LOCKSCREEN	= "hyprlock --grace 0"
+LOCKSCREEN	  = "hyprlock --grace 0"
 
 -- monitors
 MONITOR1 = ""

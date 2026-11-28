@@ -1,15 +1,26 @@
 -- Hyprland Lua config (migrated from hyprland.conf)
 -- https://wiki.hypr.land/configuring/
 
+-----------------------------
+---- SPLIT CONFIG FILES ----
+-----------------------------
+
+require("env")
+require("autostart")
+require("programs")
+require("keybinds")
+require("windowrules")
 ------------------
 ---- MONITORS ----
 ------------------
 
 hl.monitor({
-	output = "",
+	output = MONITOR1,
 	mode = "highres",
 	position = "auto",
-	scale = 1.20,
+	scale = "1.00",
+	bitdepth = 10,
+	cm = "hdr",
 })
 
 hl.config({
@@ -17,34 +28,6 @@ hl.config({
 		force_zero_scaling = true,
 	},
 })
-
--------------------------------
----- ENVIRONMENT VARIABLES ----
--------------------------------
-
-hl.env("GDK_SCALE", "1.00")
-hl.env("XCURSOR_SIZE", "24")
-hl.env("QT_QPA_PLATFORMTHEME", "qt5ct") -- change to qt6ct if you have that
-hl.env("SLURP_ARGS", "-d -b -B F050F022 -b 10101022 -c ff00ff")
-
--------------------
----- AUTOSTART ----
--------------------
-
-hl.on("hyprland.start", function()
-	hl.exec_cmd("swww-daemon && ~/.config/my-scripts/swww-randomwall.sh")
-	hl.exec_cmd("clipse -listen")
-	hl.exec_cmd("dunst")
-	hl.exec_cmd("dbus-update-activation-environment --all")
-	hl.exec_cmd("waybar")
-	hl.exec_cmd("sleep 3 && asusctl profile set Quiet")
-	hl.exec_cmd("wlsunset -t 3000 -S $(date +%H:%M)")
-	-- Audio stack
-	hl.exec_cmd("pipewire")
-	hl.exec_cmd("wireplumber")
-	hl.exec_cmd("pipewire-pulse")
-	-- hl.exec_cmd("[ ! -s ~/.config/mpd/mpd.pid ] && mpd ~/.config/mpd/mpd.conf")
-end)
 
 -----------------------
 ---- LOOK AND FEEL ----
@@ -110,22 +93,31 @@ hl.config({
 	dwindle = {
 		preserve_split = true,
 	},
-
+	ecosystem = {
+		no_update_news = true,
+		no_donation_nag = true,
+	},
 	master = {
 		new_status = "slave",
 		new_on_top = true,
 	},
-
 	scrolling = {
 		direction = "down",
 	},
-
 	gestures = {
 		workspace_swipe_invert = false,
 	},
-
 	misc = {
 		force_default_wallpaper = 2, -- Set to 0 or 1 to disable the anime mascot wallpapers
+		middle_click_paste = false,
+		enable_swallow = true,
+		swallow_regex = "(kitty|ghostty|[Kk]onsole|Alacritty|gnome-terminal|xfce[0-9]?-terminal)",
+		vrr = 3,
+	},
+	render = {
+		direct_scanout = 2,
+		-- Use the option below if you find games constantly black screening for a couple seconds whenever direct scanout enables/disables
+		-- non_shader_cm = 0,
 	},
 })
 
@@ -141,6 +133,7 @@ hl.config({
 		kb_layout = "us",
 		follow_mouse = 1,
 		sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.
+		accel_profile = "flat",
 
 		touchpad = {
 			natural_scroll = false,
@@ -152,11 +145,3 @@ hl.device({
 	name = "epic-mouse-v1",
 	sensitivity = -0.5,
 })
-
------------------------------
----- SPLIT CONFIG FILES ----
------------------------------
-
-require("programs")
-require("keybinds")
-require("windowrules")

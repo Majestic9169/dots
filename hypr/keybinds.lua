@@ -24,7 +24,6 @@ hl.bind(mainMod .. " + up", hl.dsp.focus({ direction = "up" }))
 hl.bind(mainMod .. " + down", hl.dsp.focus({ direction = "down" }))
 hl.bind(mainMod .. " + TAB", hl.dsp.exec_cmd(noctCall .. "window-switcher"))
 hl.bind("ALT + TAB", hl.dsp.window.cycle_next())
--- hl.bind("ALT + SHIFT + TAB", 	hl.dsp.window.cycle_prev())
 
 -- Workspaces: mainMod + [0-9] switch, + SHIFT move, + ALT move silently
 for i = 1, NUM_WPM do
@@ -60,6 +59,32 @@ hl.bind(mainMod .. " + W", hl.dsp.workspace.toggle_special("special"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
 hl.bind(mainMod .. " + SHIFT + W", hl.dsp.window.move({ workspace = "special:special" }))
 
+-- Zoom
+local function zoomfunction(value)
+	local zoomvalue = hl.get_config("cursor:zoom_factor")
+	if (zoomvalue + value) > 3.0 then
+		hl.config({ cursor = { zoom_factor = 3.0 } })
+	elseif (zoomvalue + value) < 1.0 then
+		hl.config({ cursor = { zoom_factor = 1.0 } })
+	else
+		hl.config({ cursor = { zoom_factor = zoomvalue + value } })
+	end
+end
+hl.bind(mainMod .. " + Minus", function()
+	zoomfunction(-0.3)
+end, { repeating = true })
+hl.bind(mainMod .. " + Plus", function()
+	zoomfunction(0.3)
+end, { repeating = true })
+
+--# Zoom with keypad
+hl.bind(mainMod .. " + code:82", function()
+	zoomfunction(-0.3)
+end, { repeating = true })
+hl.bind(mainMod .. " + code:86", function()
+	zoomfunction(0.3)
+end, { repeating = true })
+
 ------------------
 -- === LAUCHER ===
 ------------------
@@ -68,23 +93,24 @@ hl.bind(mainMod .. " + SHIFT + W", hl.dsp.window.move({ workspace = "special:spe
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(launchPrefix .. TERMINAL))
 hl.bind(mainMod .. " + A", hl.dsp.exec_cmd(launchPrefix .. BROWSER))
 hl.bind(mainMod .. " + SHIFT + A", hl.dsp.exec_cmd(launchPrefix .. BROWSER_PRIV))
--- hl.bind(mainMod .. " + SHIFT + X", 	hl.dsp.exec_cmd("pkill -9 waybar || waybar"))
-hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(launchPrefix .. CLIPBOARD))
-hl.bind("CONTROL + SHIFT + ESCAPE", hl.dsp.exec_cmd(launchPrefix .. TERMINAL .. " -e btop"))
-hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(LOCKSCREEN), { locked = true, repeating = true })
+hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(noctCall .. "panel-toggle clipboard")) -- clipboard
+hl.bind("CONTROL + SHIFT + ESCAPE", hl.dsp.exec_cmd(launchPrefix .. TERMINAL .. " -e btop")) -- task manager
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(LOCKSCREEN), { locked = true, repeating = true }) -- lockscreen
+hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(noctCall .. "settings-toggle")) -- settings
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(noctCall .. "control-center")) -- command center
+hl.bind(mainMod .. " + Slash", hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher /emo")) -- emojis
 
 -- Super tap (on release): rofi launcher toggle + osync
 hl.bind(mainMod .. " + SUPER_L", function()
-	hl.exec_cmd("pkill " .. LAUNCHER .. " || " .. LAUNCHER)
+	hl.exec_cmd(noctCall .. "panel-toggle launcher")
 end, { release = true })
 
 -- -------------
 -- === SYSTEM ===
 -- -------------
 
--- hl.bind(mainMod .. " + Delete", hl.dsp.exit())
--- hl.bind("F5", hl.dsp.exec_cmd('asusctl profile next && notify-send "$(asusctl profile get)"'))
-hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("loginctl poweroff"))
+-- hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd("loginctl poweroff"))
+hl.bind(mainMod .. " + Escape", hl.dsp.exec_cmd(noctCall .. "panel-toggle session"))
 
 -- -----------------
 -- === WALLPAPER ===
@@ -94,38 +120,33 @@ hl.bind(mainMod .. " + X", hl.dsp.exec_cmd("swww-randomwall.sh"))
 -- hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(wallpaper_launcher), { release = true })
 
 -- === MEDIA ===
-hl.bind(
-	"XF86AudioRaiseVolume",
-	hl.dsp.exec_cmd("pw-volume change +5%; pkill -RTMIN+8 waybar"),
-	{ locked = true, repeating = true }
-)
-hl.bind(
-	"XF86AudioLowerVolume",
-	hl.dsp.exec_cmd("pw-volume change -5%; pkill -RTMIN+8 waybar"),
-	{ locked = true, repeating = true }
-)
-hl.bind(
-	"XF86AudioMute",
-	hl.dsp.exec_cmd("pw-volume mute toggle; pkill -RTMIN+8 waybar"),
-	{ locked = true, repeating = true }
-)
-hl.bind("F9", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
-hl.bind("F10", hl.dsp.exec_cmd("playerctl next"), { locked = true })
-hl.bind("F12", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
+-- hl.bind( "XF86AudioRaiseVolume", hl.dsp.exec_cmd("pw-volume change +5%; pkill -RTMIN+8 waybar"), { locked = true, repeating = true })
+-- hl.bind( "XF86AudioLowerVolume", hl.dsp.exec_cmd("pw-volume change -5%; pkill -RTMIN+8 waybar"), { locked = true, repeating = true })
+-- hl.bind( "XF86AudioMute", hl.dsp.exec_cmd("pw-volume mute toggle; pkill -RTMIN+8 waybar"), { locked = true, repeating = true })
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(noctCall .. "volume-up"), { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(noctCall .. "volume-down"), { locked = true, repeating = true })
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd(noctCall .. "volume-mute"), { locked = true })
+hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd(noctCall .. "mic-mute"), { locked = true })
+
+-- hl.bind("F9", hl.dsp.exec_cmd("playerctl previous"), { locked = true })
+-- hl.bind("F10", hl.dsp.exec_cmd("playerctl next"), { locked = true })
+-- hl.bind("F12", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
+hl.bind("F9", hl.dsp.exec_cmd(noctCall .. "media previous"), { locked = true })
+hl.bind("F10", hl.dsp.exec_cmd(noctCall .. "media next"), { locked = true })
+hl.bind("F12", hl.dsp.exec_cmd(noctCall .. "media toggle"), { locked = true })
+
+-- hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"), { locked = true, repeating = true })
+-- hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd(noctCall .. "brightness-up"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(noctCall .. "brightness-down"), { locked = true, repeating = true })
 
 -- === SCREENSHOTS / RECORDING ===
-hl.bind(
-	"INSERT",
-	hl.dsp.exec_cmd('grim -g "$(slurp)" - | swappy -f - -o ~/Pictures/"swappy-$(date)".png'),
-	{ locked = true }
-)
-hl.bind("SHIFT + INSERT", hl.dsp.exec_cmd("grimblast --notify save area"), { locked = true })
-hl.bind("ALT + P", hl.dsp.exec_cmd("grimblast --notify copy active"), { locked = true })
-hl.bind("ALT + SHIFT + P", hl.dsp.exec_cmd("grimblast --notify save active"), { locked = true })
-hl.bind("code:107", hl.dsp.exec_cmd("grimblast --notify copy screen"), { locked = true })
-hl.bind("SHIFT + code:107", hl.dsp.exec_cmd("grimblast --notify save screen"), { locked = true })
+-- hl.bind( "INSERT", hl.dsp.exec_cmd('grim -g "$(slurp)" - | swappy -f - -o ~/Pictures/"swappy-$(date)".png'), { locked = true })
+-- hl.bind("SHIFT + INSERT", hl.dsp.exec_cmd("grimblast --notify save area"), { locked = true })
+-- hl.bind("ALT + P", hl.dsp.exec_cmd("grimblast --notify copy active"), { locked = true })
+-- hl.bind("ALT + SHIFT + P", hl.dsp.exec_cmd("grimblast --notify save active"), { locked = true })
+-- hl.bind("code:107", hl.dsp.exec_cmd("grimblast --notify copy screen"), { locked = true })
+-- hl.bind("SHIFT + code:107", hl.dsp.exec_cmd("grimblast --notify save screen"), { locked = true })
 hl.bind(mainMod .. " + O", hl.dsp.exec_cmd("wf-record.sh"))
 hl.bind(
 	mainMod .. " + U",
@@ -134,3 +155,9 @@ hl.bind(
 	)
 )
 hl.bind(mainMod .. " + SHIFT + U", hl.dsp.exec_cmd("pkill -f gpu-screen-recorder"))
+-- hl.bind(mainMod .. " + P", hl.dsp.exec_cmd("hyprpicker -a -n"))
+hl.bind("Print", hl.dsp.exec_cmd(noctCall .. "screenshot-region"))
+hl.bind(mainMod .. " + Print", hl.dsp.exec_cmd(noctCall .. "screenshot-fullscreen"))
+
+-- Theming and Wallpaper
+hl.bind(mainMod .. " + SHIFT + W", hl.dsp.exec_cmd(noctCall .. "panel-toggle wallpaper"))
