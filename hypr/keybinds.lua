@@ -97,7 +97,7 @@ hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(noctCall .. "panel-toggle clipboard")
 hl.bind("CONTROL + SHIFT + ESCAPE", hl.dsp.exec_cmd(launchPrefix .. TERMINAL .. " -e btop")) -- task manager
 hl.bind(mainMod .. " + L", hl.dsp.exec_cmd(LOCKSCREEN), { locked = true, repeating = true }) -- lockscreen
 hl.bind(mainMod .. " + Z", hl.dsp.exec_cmd(noctCall .. "settings-toggle")) -- settings
-hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(noctCall .. "control-center")) -- command center
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(noctCall .. "panel-toggle control-center")) -- command center
 hl.bind(mainMod .. " + Slash", hl.dsp.exec_cmd(noctCall .. "panel-toggle launcher /emo")) -- emojis
 
 -- Super tap (on release): rofi launcher toggle + osync

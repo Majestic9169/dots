@@ -10,6 +10,7 @@ require("autostart")
 require("programs")
 require("keybinds")
 require("windowrules")
+require("workspaces")
 ------------------
 ---- MONITORS ----
 ------------------

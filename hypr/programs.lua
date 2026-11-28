@@ -11,4 +11,4 @@ MONITOR3 = ""
 PRIMARY_MONITOR = MONITOR1
 
 -- Workspaces per monitor
-NUM_WPM = 20 
+NUM_WPM = 10 
