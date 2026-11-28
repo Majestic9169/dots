@@ -43,6 +43,11 @@
       "name": "python-pywal",
       "path": "wal",
       "comment": "dynamic color scheme generator"
+    },
+    {
+      "name": "rofi",
+      "path": "rofi",
+      "comment": "mostly just for wallpaper launcher now"
     }
   ]
 }

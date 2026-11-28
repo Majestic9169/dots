@@ -25,7 +25,8 @@ configuration {
 window {
     enabled:                     true;
     fullscreen:                  false;
-    width:                       80%;
+    width:                       60%;
+    height:                      80%;
     transparency:                "real";
     cursor:                      "default";
     spacing:                     0px;

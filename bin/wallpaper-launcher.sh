@@ -16,6 +16,12 @@
 #	rewritten for hyprland by :	 develcooking - https://github.com/develcooking/hyprland-dotfiles
 #	Info    - This script runs the rofi launcher, to select the wallpapers included in the theme you are in.
 
+physical_monitor_size=16
+monitor_res=$(hyprctl monitors |grep -A2 Monitor |head -n 2 |awk '{print $1}' | grep -oE '^[0-9]+')
+dotsperinch=$(echo "scale=1; $monitor_res / $physical_monitor_size" | bc | xargs printf "%.0f")
+monitor_res=$(( $monitor_res * $physical_monitor_size / $dotsperinch ))
+rofi_override="element-icon{size:${monitor_res}px;border-radius:0px;}"
+
 # Set some variables
 theme="dark"
 wall_dir="${HOME}/Wallpapers/$theme/"
@@ -27,19 +33,13 @@ if [ ! -d "${cacheDir}" ] ; then
 	mkdir -p "${cacheDir}"
 fi
 
-physical_monitor_size=24
-monitor_res=$(hyprctl monitors |grep -A2 Monitor |head -n 2 |awk '{print $1}' | grep -oE '^[0-9]+')
-dotsperinch=$(echo "scale=2; $monitor_res / $physical_monitor_size" | bc | xargs printf "%.0f")
-monitor_res=$(( $monitor_res * $physical_monitor_size / $dotsperinch ))
-
-rofi_override="element-icon{size:${monitor_res}px;border-radius:0px;}"
 
 # Convert images in directory and save to cache dir
 for imagen in "$wall_dir"/*.{gif,jpg,jpeg,png,webp}; do
 	if [ -f "$imagen" ]; then
 		nombre_archivo=$(basename "$imagen")
 			if [ ! -f "${cacheDir}/${nombre_archivo}" ] ; then
-				convert -strip "$imagen" -thumbnail 500x500^ -gravity center -extent 500x500 "${cacheDir}/${nombre_archivo}"
+				magick -strip "$imagen" -thumbnail 500x500^ -gravity center -extent 500x500 "${cacheDir}/${nombre_archivo}"
 			fi
     fi
 done
@@ -57,7 +57,7 @@ SWWW_TRANSITION=random
 
 # Update the wallpaper using the swww img command
 echo "[~] Selected Wallpaper is $selectedWallpaper"
-swww img "${wall_dir}/${wall_selection}" --transition-duration ${SWWW_TRANSITION_DURATION} -t ${SWWW_TRANSITION}
+awww img "${wall_dir}/${wall_selection}" --transition-duration ${SWWW_TRANSITION_DURATION} -t ${SWWW_TRANSITION}
 wal -i "${wall_dir}/${wall_selection}"
 killall -SIGUSR2 waybar
 cp ~/.cache/wal/config ~/.config/cava/config
