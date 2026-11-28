@@ -24,24 +24,25 @@
     },
     {
       "name": "vim",
-      "path": ".vim",
+      "path": "vim",
       "link": "~/.vim",
       "comment": "vim snippets (make sure to install plug.vim first)"
     },
     { 
       "name": "vim",
-      "path": ".vimrc",
+      "path": "vimrc",
       "link": "~/.vimrc",
       "comment": "vim config"
     },
     {
-      "name": "waybar",
-      "comment": "status bar"
+      "name": "noctalia",
+      "path": "noctalia",
+      "comment": "de stuff for wayland"
     },
     {
       "name": "python-pywal",
       "path": "wal",
-      "comment": "colorscheme generator"
+      "comment": "dynamic color scheme generator"
     }
   ]
 }

@@ -1,10 +1,7 @@
-[general]
-import = ["~/.config/alacritty/themes/noctalia.toml"]
-
 [window]
 decorations = "None"
 opacity = 0.75
 blur = false
 
 [font]
-size = 8.0
+size = 10.0

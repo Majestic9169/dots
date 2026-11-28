@@ -3,7 +3,7 @@
 -------------------
 
 hl.on("hyprland.start", function()
-	hl.exec_cmd("swww-daemon && swww-randomwall.sh")
+	hl.exec_cmd("awww-daemon && swww-randomwall.sh")
 	-- hl.exec_cmd("clipse -listen")
 	-- hl.exec_cmd("dunst")
 	hl.exec_cmd("dbus-update-activation-environment --systemd --all")

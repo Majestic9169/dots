@@ -19,7 +19,7 @@ thickness = 25
     border = ""
     fill = "on_secondary"
     id = "g1"
-    members = [ "temp", "sysmon_2", "sysmon_3" ]
+    members = [ "temp", "sysmon_2", "sysmon_3", "asus_fan" ]
     opacity = 1.0
     padding = 6.0
 
@@ -132,6 +132,12 @@ capsule_fill = "on_secondary"
 
 [widget.volume]
 color = "secondary"
+
+[widget.asus_fan]
+type = "kv7499/asus-fan:asus_fan"
+display_mode = "profile"
+show_label = false
+poll_interval_ms = 5000
 
 [widget.workspaces]
 colorize_icons = false
