@@ -1,3 +1,5 @@
+source /usr/share/cachyos-fish-config/cachyos-config.fish
+
 if status is-interactive
     set -x DEBUGINFOD_URLS "https://debuginfod.artixlinux.org"
 
@@ -127,7 +129,7 @@ set --export BUN_INSTALL "$HOME/.bun"
 set --export PATH $BUN_INSTALL/bin $PATH
 
 # pywal
-cat ~/.cache/wal/sequences
+# cat ~/.cache/wal/sequences
 
 # dotfile path
 fish_add_path /home/subzcuber/.dotfiles/bin

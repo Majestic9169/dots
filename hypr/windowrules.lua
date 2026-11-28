@@ -1,7 +1,4 @@
 -- Window rules
-local p = require("programs")
-local terminal, browser = p.terminal, p.browser
-
 --------------------------------
 ---- WINDOWS AND WORKSPACES ----
 --------------------------------
@@ -51,21 +48,21 @@ hl.window_rule({
 
 hl.window_rule({
 	name = "terminal-opacity",
-	match = { class = terminal },
+	match = { class = TERMINAL },
 
 	opacity = "0.85",
 })
 
 hl.window_rule({
 	name = "browser-pip",
-	match = { class = browser, title = "Picture-in-Picture" },
+	match = { class = BROWSER, title = "Picture-in-Picture" },
 
 	float = true,
 })
 
 hl.window_rule({
 	name = "browser-opacity",
-	match = { class = browser },
+	match = { class = BROWSER },
 
 	opacity = "0.95 0.95",
 })

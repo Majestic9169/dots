@@ -157,5 +157,6 @@ hl.device({
 ---- SPLIT CONFIG FILES ----
 -----------------------------
 
-require("windowrules")
+require("programs")
 require("keybinds")
+require("windowrules")

@@ -1,13 +1,15 @@
--- Shared program variables
-local browser = "librewolf"
+-- default apps
+TERMINAL	= "alacritty"
+BROWSER 	= "waterfox"
+BROWSER_PRIV	= BROWSER .. " --private-window"
+CLIPBOARD	= TERMINAL .. " --class clipse -e clipse"
+LOCKSCREEN	= "hyprlock --grace 0"
 
-return {
-	terminal = "alacritty",
-	browser = browser,
-	browser_priv = browser .. " --private-window",
-	notes = "obsidian",
-	pdf = "sioyek",
-	rofi_launcher = "~/.config/rofi/launchers/type-1/launcher.sh",
-	wallpaper_launcher = "~/.config/my-scripts/wallpaper-launcher.sh",
-	mainMod = "SUPER",
-}
+-- monitors
+MONITOR1 = ""
+MONITOR2 = ""
+MONITOR3 = ""
+PRIMARY_MONITOR = MONITOR1
+
+-- Workspaces per monitor
+NUM_WPM = 20 

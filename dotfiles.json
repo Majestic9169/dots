@@ -26,7 +26,7 @@
       "name": "vim",
       "path": ".vim",
       "link": "~/.vim",
-      "comment": "vim snippets"
+      "comment": "vim snippets (make sure to install plug.vim first)"
     },
     { 
       "name": "vim",
